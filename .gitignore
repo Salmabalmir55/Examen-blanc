@@ -1,0 +1,28 @@
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Node / frontend ###
+node_modules/
+dist/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+### Eclipse / VS Code ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.vscode/
+
+### OS ###
+.DS_Store
+Thumbs.db
