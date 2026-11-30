@@ -29,6 +29,7 @@
     <modules>
         <module>common-api</module>
         <module>service-common</module>
+        <module>customer-service</module>
     </modules>
 
     <dependencyManagement>
