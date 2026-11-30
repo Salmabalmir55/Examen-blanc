@@ -27,6 +27,7 @@
     </properties>
 
     <modules>
+        <module>common-api</module>
     </modules>
 
     <dependencyManagement>
