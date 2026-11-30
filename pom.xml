@@ -30,6 +30,7 @@
         <module>common-api</module>
         <module>service-common</module>
         <module>customer-service</module>
+        <module>inventory-service</module>
     </modules>
 
     <dependencyManagement>
