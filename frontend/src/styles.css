@@ -1,0 +1,6 @@
+body { background: #f5f6f8; }
+.card { border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.table td, .table th { vertical-align: middle; }
+.kpi { font-size: 2rem; font-weight: 600; }
+.events pre { max-height: 320px; overflow: auto; font-size: .8rem; background: #f8f9fa; padding: .75rem; }
+.bar-chart rect { transition: height .3s, y .3s; }
