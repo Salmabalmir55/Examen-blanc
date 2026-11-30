@@ -35,6 +35,7 @@
         <module>customer-service</module>
         <module>inventory-service</module>
         <module>order-service</module>
+        <module>analytics-service</module>
     </modules>
 
     <dependencyManagement>
