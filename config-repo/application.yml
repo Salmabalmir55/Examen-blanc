@@ -1,0 +1,43 @@
+# Configuration partagée par tous les micro-services clients du Config Service
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # seule la signature est vérifiée : le jeton peut être émis via localhost:8180 (navigateur)
+          # et vérifié via keycloak:8080 (réseau Docker)
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/ecom-realm/protocol/openid-connect/certs}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+axon:
+  axonserver:
+    servers: ${AXON_SERVER:localhost:8124}
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+
+app:
+  security:
+    enabled: ${SECURITY_ENABLED:true}
+  kafka:
+    orders-topic: orders
+    stats-topic: order-stats

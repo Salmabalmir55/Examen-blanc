@@ -1,0 +1,7 @@
+spring:
+  kafka:
+    streams:
+      application-id: analytics-service
+      properties:
+        commit.interval.ms: 1000
+        statestore.cache.max.bytes: 0

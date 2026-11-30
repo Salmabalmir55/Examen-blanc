@@ -29,6 +29,8 @@
     <modules>
         <module>common-api</module>
         <module>service-common</module>
+        <module>config-service</module>
+        <module>discovery-service</module>
         <module>customer-service</module>
         <module>inventory-service</module>
         <module>order-service</module>
