@@ -2,10 +2,17 @@ spring:
   cloud:
     gateway:
       routes:
-        - id: customer-service
-          uri: lb://customer-service
+        # Customer-Service : partie commande et partie requête déployées séparément
+        - id: customer-command-service
+          uri: lb://customer-command-service
           predicates:
-            - Path=/customer-service/**
+            - Path=/customer-service/commands/**
+          filters:
+            - StripPrefix=1
+        - id: customer-query-service
+          uri: lb://customer-query-service
+          predicates:
+            - Path=/customer-service/queries/**
           filters:
             - StripPrefix=1
         - id: inventory-service

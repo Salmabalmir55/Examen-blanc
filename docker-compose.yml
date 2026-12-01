@@ -137,12 +137,23 @@ services:
       - "9999:9999"
 
   # ---------------------------------------------------------------- services fonctionnels
-  customer-service:
+  customer-command-service:
     <<: *java-service
-    build: ./customer-service
-    container_name: customer-service
+    build: ./customer-command-service
+    container_name: customer-command-service
     ports:
       - "8081:8081"
+    depends_on:
+      <<: *java-deps
+      axonserver:
+        condition: service_started
+
+  customer-query-service:
+    <<: *java-service
+    build: ./customer-query-service
+    container_name: customer-query-service
+    ports:
+      - "8091:8091"
     depends_on:
       <<: *java-deps
       mysql:

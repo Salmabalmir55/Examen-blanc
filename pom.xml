@@ -32,7 +32,8 @@
         <module>config-service</module>
         <module>discovery-service</module>
         <module>gateway-service</module>
-        <module>customer-service</module>
+        <module>customer-command-service</module>
+        <module>customer-query-service</module>
         <module>inventory-service</module>
         <module>order-service</module>
         <module>analytics-service</module>
