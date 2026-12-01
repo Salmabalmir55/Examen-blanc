@@ -1,6 +1,7 @@
 package net.salma.exam.customerqueryservice.controllers;
 
 import net.salma.exam.commonapi.customer.CustomerDTO;
+import net.salma.exam.commonapi.customer.Customers;
 import net.salma.exam.commonapi.customer.GetAllCustomersQuery;
 import net.salma.exam.commonapi.customer.GetCustomerByIdQuery;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
@@ -28,7 +29,8 @@ public class CustomerQueryController {
 
     @GetMapping
     public CompletableFuture<List<CustomerDTO>> all() {
-        return queryGateway.query(new GetAllCustomersQuery(), ResponseTypes.multipleInstancesOf(CustomerDTO.class));
+        return queryGateway.query(new GetAllCustomersQuery(), ResponseTypes.instanceOf(Customers.class))
+                .thenApply(Customers::items);
     }
 
     @GetMapping("/{id}")

@@ -2,6 +2,8 @@ package net.salma.exam.inventoryqueryservice.handlers;
 
 import net.salma.exam.commonapi.ResourceNotFoundException;
 import net.salma.exam.commonapi.inventory.CategoryDTO;
+import net.salma.exam.commonapi.inventory.Categories;
+import net.salma.exam.commonapi.inventory.Products;
 import net.salma.exam.commonapi.inventory.GetAllCategoriesQuery;
 import net.salma.exam.commonapi.inventory.GetAllProductsQuery;
 import net.salma.exam.commonapi.inventory.GetCategoryByIdQuery;
@@ -31,8 +33,8 @@ public class InventoryQueryHandler {
     }
 
     @QueryHandler
-    public List<CategoryDTO> on(GetAllCategoriesQuery query) {
-        return categoryRepository.findAll().stream().map(Category::toDTO).toList();
+    public Categories on(GetAllCategoriesQuery query) {
+        return new Categories(categoryRepository.findAll().stream().map(Category::toDTO).toList());
     }
 
     @QueryHandler
@@ -42,8 +44,8 @@ public class InventoryQueryHandler {
     }
 
     @QueryHandler
-    public List<ProductDTO> on(GetAllProductsQuery query) {
-        return productRepository.findAll().stream().map(Product::toDTO).toList();
+    public Products on(GetAllProductsQuery query) {
+        return new Products(productRepository.findAll().stream().map(Product::toDTO).toList());
     }
 
     /** Également appelée par Order-Service (via Axon Server) pour lire le nom et le prix d'un produit. */
@@ -54,7 +56,8 @@ public class InventoryQueryHandler {
     }
 
     @QueryHandler
-    public List<ProductDTO> on(GetProductsByCategoryQuery query) {
-        return productRepository.findByCategoryId(query.categoryId()).stream().map(Product::toDTO).toList();
+    public Products on(GetProductsByCategoryQuery query) {
+        return new Products(productRepository.findByCategoryId(query.categoryId()).stream()
+                .map(Product::toDTO).toList());
     }
 }

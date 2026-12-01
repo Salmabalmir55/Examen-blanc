@@ -2,6 +2,7 @@ package net.salma.exam.customerqueryservice.handlers;
 
 import net.salma.exam.commonapi.ResourceNotFoundException;
 import net.salma.exam.commonapi.customer.CustomerDTO;
+import net.salma.exam.commonapi.customer.Customers;
 import net.salma.exam.commonapi.customer.GetAllCustomersQuery;
 import net.salma.exam.commonapi.customer.GetCustomerByIdQuery;
 import net.salma.exam.customerqueryservice.entities.Customer;
@@ -24,8 +25,8 @@ public class CustomerQueryHandler {
     }
 
     @QueryHandler
-    public List<CustomerDTO> on(GetAllCustomersQuery query) {
-        return customerRepository.findAll().stream().map(Customer::toDTO).toList();
+    public Customers on(GetAllCustomersQuery query) {
+        return new Customers(customerRepository.findAll().stream().map(Customer::toDTO).toList());
     }
 
     @QueryHandler

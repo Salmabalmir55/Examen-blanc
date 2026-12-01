@@ -5,6 +5,7 @@ import net.salma.exam.commonapi.order.GetAllOrdersQuery;
 import net.salma.exam.commonapi.order.GetOrderByIdQuery;
 import net.salma.exam.commonapi.order.GetOrdersByCustomerQuery;
 import net.salma.exam.commonapi.order.OrderDTO;
+import net.salma.exam.commonapi.order.Orders;
 import net.salma.exam.orderqueryservice.entities.Order;
 import net.salma.exam.orderqueryservice.repositories.OrderRepository;
 import org.axonframework.queryhandling.QueryHandler;
@@ -25,9 +26,9 @@ public class OrderQueryHandler {
     }
 
     @QueryHandler
-    public List<OrderDTO> on(GetAllOrdersQuery query) {
-        return orderRepository.findAll(Sort.by(Sort.Direction.DESC, "orderDate")).stream()
-                .map(Order::toDTO).toList();
+    public Orders on(GetAllOrdersQuery query) {
+        return new Orders(orderRepository.findAll(Sort.by(Sort.Direction.DESC, "orderDate")).stream()
+                .map(Order::toDTO).toList());
     }
 
     @QueryHandler
@@ -37,8 +38,8 @@ public class OrderQueryHandler {
     }
 
     @QueryHandler
-    public List<OrderDTO> on(GetOrdersByCustomerQuery query) {
-        return orderRepository.findByCustomerIdOrderByOrderDateDesc(query.customerId()).stream()
-                .map(Order::toDTO).toList();
+    public Orders on(GetOrdersByCustomerQuery query) {
+        return new Orders(orderRepository.findByCustomerIdOrderByOrderDateDesc(query.customerId()).stream()
+                .map(Order::toDTO).toList());
     }
 }

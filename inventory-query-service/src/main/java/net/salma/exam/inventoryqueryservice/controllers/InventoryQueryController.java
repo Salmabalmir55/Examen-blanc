@@ -1,6 +1,8 @@
 package net.salma.exam.inventoryqueryservice.controllers;
 
 import net.salma.exam.commonapi.inventory.CategoryDTO;
+import net.salma.exam.commonapi.inventory.Categories;
+import net.salma.exam.commonapi.inventory.Products;
 import net.salma.exam.commonapi.inventory.GetAllCategoriesQuery;
 import net.salma.exam.commonapi.inventory.GetAllProductsQuery;
 import net.salma.exam.commonapi.inventory.GetCategoryByIdQuery;
@@ -29,7 +31,8 @@ public class InventoryQueryController {
 
     @GetMapping("/categories")
     public CompletableFuture<List<CategoryDTO>> categories() {
-        return queryGateway.query(new GetAllCategoriesQuery(), ResponseTypes.multipleInstancesOf(CategoryDTO.class));
+        return queryGateway.query(new GetAllCategoriesQuery(), ResponseTypes.instanceOf(Categories.class))
+                .thenApply(Categories::items);
     }
 
     @GetMapping("/categories/{id}")
@@ -39,13 +42,14 @@ public class InventoryQueryController {
 
     @GetMapping("/categories/{id}/products")
     public CompletableFuture<List<ProductDTO>> productsOfCategory(@PathVariable String id) {
-        return queryGateway.query(new GetProductsByCategoryQuery(id),
-                ResponseTypes.multipleInstancesOf(ProductDTO.class));
+        return queryGateway.query(new GetProductsByCategoryQuery(id), ResponseTypes.instanceOf(Products.class))
+                .thenApply(Products::items);
     }
 
     @GetMapping("/products")
     public CompletableFuture<List<ProductDTO>> products() {
-        return queryGateway.query(new GetAllProductsQuery(), ResponseTypes.multipleInstancesOf(ProductDTO.class));
+        return queryGateway.query(new GetAllProductsQuery(), ResponseTypes.instanceOf(Products.class))
+                .thenApply(Products::items);
     }
 
     @GetMapping("/products/{id}")
