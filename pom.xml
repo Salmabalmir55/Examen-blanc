@@ -36,7 +36,8 @@
         <module>customer-query-service</module>
         <module>inventory-command-service</module>
         <module>inventory-query-service</module>
-        <module>order-service</module>
+        <module>order-command-service</module>
+        <module>order-query-service</module>
         <module>analytics-service</module>
     </modules>
 

@@ -185,12 +185,25 @@ services:
       axonserver:
         condition: service_started
 
-  order-service:
+  order-command-service:
     <<: *java-service
-    build: ./order-service
-    container_name: order-service
+    build: ./order-command-service
+    container_name: order-command-service
     ports:
       - "8083:8083"
+    depends_on:
+      <<: *java-deps
+      mysql:
+        condition: service_healthy
+      axonserver:
+        condition: service_started
+
+  order-query-service:
+    <<: *java-service
+    build: ./order-query-service
+    container_name: order-query-service
+    ports:
+      - "8093:8093"
     depends_on:
       <<: *java-deps
       mysql:

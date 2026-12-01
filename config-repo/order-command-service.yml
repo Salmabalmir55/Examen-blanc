@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    # base propre à la partie commande : état des sagas et jetons de suivi d'Axon (pas de modèle de lecture)
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/order_command_db?createDatabaseIfNotExist=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+
+app:
+  security:
+    # un utilisateur (rôle USER) peut passer une commande ; le reste des écritures exige ADMIN
+    user-command-paths:
+      - /commands/orders

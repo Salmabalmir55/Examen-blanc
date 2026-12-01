@@ -28,10 +28,17 @@ spring:
             - Path=/inventory-service/queries/**
           filters:
             - StripPrefix=1
-        - id: order-service
-          uri: lb://order-service
+        # Order-Service : partie commande (agrégat + saga) et partie requête (projection + Kafka)
+        - id: order-command-service
+          uri: lb://order-command-service
           predicates:
-            - Path=/order-service/**
+            - Path=/order-service/commands/**
+          filters:
+            - StripPrefix=1
+        - id: order-query-service
+          uri: lb://order-query-service
+          predicates:
+            - Path=/order-service/queries/**
           filters:
             - StripPrefix=1
         - id: analytics-service
