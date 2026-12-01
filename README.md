@@ -18,6 +18,34 @@ pilotée par les événements qui respecte les patterns **Event Sourcing** et **
 
 ---
 
+## Aperçu de l'application
+
+Captures réalisées sur le système complet lancé avec Docker (17 conteneurs), à travers la Gateway et Keycloak.
+
+| | |
+|---|---|
+| **Connexion OIDC (Keycloak, Authorization Code + PKCE)** | **Commandes** : statuts, lignes, remises et totaux |
+| ![Connexion Keycloak](docs/images/keycloak-login.png) | ![Commandes](docs/images/orders.png) |
+| **Analytics temps réel** : fenêtres de 5 secondes (Kafka Streams) | **Journal d'événements** d'une commande (Event Sourcing) |
+| ![Analytics](docs/images/analytics.png) | ![Événements d'une commande](docs/images/order-events.png) |
+| **Inventaire** : produits, états et stocks | **Clients** |
+| ![Inventaire](docs/images/inventory.png) | ![Clients](docs/images/customers.png) |
+| **Formulaire de commande** (prix lu côté serveur) | **Vue mobile** (390 px) |
+| ![Formulaire](docs/images/order-form.png) | <img src="docs/images/mobile-orders.png" width="260"> |
+| **Rôle USER** : lecture seule, pas de boutons d'écriture | **Eureka** : 8 applications enregistrées |
+| ![Inventaire USER](docs/images/inventory-user.png) | ![Eureka](docs/images/eureka.png) |
+| **Console Axon Server** | **Swagger** de la partie requête d'Order-Service |
+| ![Axon Server](docs/images/axon-console.png) | ![Swagger](docs/images/swagger-order-query.png) |
+
+## Progression illustrée par commit
+
+Chaque commit de l'historique dispose d'une capture de la fonctionnalité et d'une capture du test correspondant :
+[consulter la progression illustrée](docs/progression/README.md). Les vues sont produites sur la version finale
+(voir la note de chaque fiche) ; `python scripts/smoke.py` valide 8 scénarios de bout en bout
+([résultats](docs/smoke-result.json)).
+
+---
+
 ## Sommaire
 
 1. [Architecture technique](#1-architecture-technique)
@@ -44,22 +72,32 @@ pilotée par les événements qui respecte les patterns **Event Sourcing** et **
 ├── config-service      # Spring Cloud Config Server (port 8888)
 ├── config-repo         # fichiers de configuration servis par le Config Service
 ├── discovery-service   # Eureka Server (port 8761)
-├── gateway-service     # Spring Cloud Gateway (port 9999)
-├── customer-service    # clients            (port 8081)  commandes + requêtes
-├── inventory-service   # catégories/produits (port 8082)  commandes + requêtes
-├── order-service       # commandes          (port 8083)  commandes + requêtes + saga + producteur Kafka
-├── analytics-service   # Kafka Streams      (port 8084)
-├── frontend            # React + Keycloak   (port 3000)
-├── keycloak            # realm ecom-realm importé au démarrage
+├── gateway-service             # Spring Cloud Gateway (port 9999)
+├── customer-command-service    # clients, partie commande            (port 8081)
+├── customer-query-service      # clients, partie requête             (port 8091)
+├── inventory-command-service   # catégories/produits, partie commande (port 8082)
+├── inventory-query-service     # catégories/produits, partie requête  (port 8092)
+├── order-command-service       # commandes, partie commande + saga    (port 8083)
+├── order-query-service         # commandes, partie requête + Kafka    (port 8093)
+├── analytics-service           # Kafka Streams                        (port 8084)
+├── frontend                    # React + Keycloak                     (port 3000)
+├── keycloak                    # realm ecom-realm importé au démarrage
+├── scripts                     # démarrage progressif, jeu de démo, vérification de bout en bout
+├── docs                        # captures de l'application et progression illustrée par commit
 └── docker-compose.yml
 ```
 
-Chaque micro-service fonctionnel est découpé en deux parties indépendantes, dans deux paquetages distincts :
+Chaque micro-service fonctionnel est découplé en **deux applications Spring Boot indépendantes**, déployées
+dans deux conteneurs distincts et enregistrées séparément dans Eureka :
 
-- `commands` : contrôleur d'écriture → `CommandGateway` → **agrégat event-sourcé** (`@Aggregate`) → événements stockés dans Axon Server ;
-- `queries` : **projection** (`@EventHandler`) → tables MySQL → **gestionnaire de requêtes** (`@QueryHandler`) → contrôleur de lecture via `QueryGateway`.
+- **partie commande** (`*-command-service`) : contrôleur d'écriture → `CommandGateway` → **agrégat event-sourcé**
+  (`@Aggregate`) → événements stockés dans Axon Server. Aucune base de lecture ;
+- **partie requête** (`*-query-service`) : **projection** (`@EventHandler`) → tables MySQL → **gestionnaire de
+  requêtes** (`@QueryHandler`) → contrôleur de lecture via `QueryGateway`.
 
-Les deux parties ne partagent aucun modèle : la seule chose qui les relie est le flux d'événements.
+Les deux parties ne partagent aucun modèle ni aucune base : la seule chose qui les relie est le flux d'événements
+d'Axon Server. On peut arrêter la partie requête sans empêcher les écritures ; au redémarrage, la projection
+reprend là où son jeton de suivi s'était arrêté.
 
 ---
 
@@ -81,17 +119,17 @@ flowchart LR
         EUR[Eureka<br/>:8761]
     end
 
-    subgraph CS[Customer-Service :8081]
-        CSC[Commandes<br/>CustomerAggregate] 
-        CSQ[Requêtes<br/>Projection + QueryHandler]
+    subgraph CS[Customer-Service]
+        CSC[customer-command-service :8081<br/>CustomerAggregate]
+        CSQ[customer-query-service :8091<br/>Projection + QueryHandler]
     end
-    subgraph IS[Inventory-Service :8082]
-        ISC[Commandes<br/>Category/ProductAggregate]
-        ISQ[Requêtes<br/>Projection + QueryHandler]
+    subgraph IS[Inventory-Service]
+        ISC[inventory-command-service :8082<br/>Category/ProductAggregate]
+        ISQ[inventory-query-service :8092<br/>Projection + QueryHandler]
     end
-    subgraph OS[Order-Service :8083]
-        OSC[Commandes<br/>OrderAggregate + Saga]
-        OSQ[Requêtes<br/>Projection + QueryHandler]
+    subgraph OS[Order-Service]
+        OSC[order-command-service :8083<br/>OrderAggregate + Saga]
+        OSQ[order-query-service :8093<br/>Projection + QueryHandler]
         OSK[Publisher Kafka]
     end
     subgraph AS[Analytics-Service :8084]
@@ -106,6 +144,7 @@ flowchart LR
     CSQ --> DB1[(MySQL<br/>customer_db)]
     ISQ --> DB2[(MySQL<br/>inventory_db)]
     OSQ --> DB3[(MySQL<br/>order_db)]
+    OSC --> DB4[(MySQL<br/>order_command_db<br/>sagas + jetons)]
 
     OSK -->|topic orders| K[[Kafka]]
     K --> KS -->|topic order-stats| K
@@ -122,10 +161,10 @@ sequenceDiagram
     autonumber
     participant F as Frontend
     participant G as Gateway
-    participant O as Order-Service (commandes)
+    participant O as order-command-service
     participant AX as Axon Server
-    participant C as Customer-Service
-    participant I as Inventory-Service
+    participant C as customer-query-service
+    participant I as inventory (command + query)
     participant S as OrderProcessingSaga
     participant K as Kafka / Analytics
 
@@ -159,7 +198,9 @@ sequenceDiagram
   avec **compensation** (restitution du stock).
 - **Kafka** sert au streaming analytique : un groupe de traitement Axon dédié (`kafka-publisher`) republie chaque
   commande créée sur le topic `orders`, consommé par Kafka Streams.
-- Chaque service possède **sa propre base** MySQL (modèle de lecture) : `customer_db`, `inventory_db`, `order_db`.
+- Chaque partie requête possède **sa propre base** MySQL (modèle de lecture) : `customer_db`, `inventory_db`,
+  `order_db`. La partie commande d'Order-Service a une base séparée, `order_command_db`, qui ne contient que l'état
+  de la saga et les jetons de suivi d'Axon (pour ne jamais rejouer une réservation de stock après un redémarrage).
 
 ---
 
@@ -306,6 +347,8 @@ docker compose up -d axonserver kafka mysql keycloak
 
 ## 4. Customer-Service
 
+Deux applications : `customer-command-service` (port 8081) et `customer-query-service` (port 8091).
+
 | Partie | Classe | Rôle |
 |---|---|---|
 | Commande | `CustomerAggregate` | valide le nom et l'email, émet `CustomerCreatedEvent` / `CustomerUpdatedEvent` |
@@ -321,6 +364,7 @@ c'est la preuve de l'Event Sourcing (l'état est reconstruit en rejouant ces év
 
 ## 5. Inventory-Service
 
+Deux applications : `inventory-command-service` (port 8082) et `inventory-query-service` (port 8092).
 Deux agrégats : `CategoryAggregate` et `ProductAggregate`. Règles métier portées par `ProductAggregate` :
 
 - le stock ne devient jamais négatif (`Stock insuffisant`) ;
@@ -342,6 +386,9 @@ Deux agrégats : `CategoryAggregate` et `ProductAggregate`. Règles métier port
 ---
 
 ## 6. Order-Service
+
+Deux applications : `order-command-service` (port 8083 : agrégat, contrôleur d'écriture, saga) et
+`order-query-service` (port 8093 : projection, gestionnaire de requêtes, publication Kafka).
 
 - **`OrderAggregate`** : une commande a au moins une ligne, des quantités positives, une remise entre 0 et 100 %,
   une date de livraison non passée ; le statut suit la machine à états d'`OrderStatus` :
@@ -382,8 +429,9 @@ stateDiagram-v2
 - **Config Service** (`config-service`, port 8888) : Spring Cloud Config Server en profil `native`, qui sert le
   dossier [`config-repo`](config-repo) :
   - `application.yml` : configuration commune (Eureka, Axon Server et sérialisation Jackson, JPA, Kafka, JWK Keycloak) ;
-  - `customer-service.yml`, `inventory-service.yml`, `order-service.yml` : datasource MySQL de chaque service ;
-  - `order-service.yml` : producteur Kafka et droit d'écriture du rôle USER sur `/commands/orders` ;
+  - `customer-query-service.yml`, `inventory-query-service.yml`, `order-query-service.yml` : datasource MySQL de
+    chaque partie requête ; `order-query-service.yml` configure aussi le producteur Kafka ;
+  - `order-command-service.yml` : base des sagas et droit d'écriture du rôle USER sur `/commands/orders` ;
   - `analytics-service.yml` : configuration Kafka Streams ;
   - `gateway-service.yml` : routes et CORS.
 
@@ -392,11 +440,17 @@ stateDiagram-v2
 - **Discovery Service** (`discovery-service`, port 8761) : Eureka Server ; tableau de bord sur <http://localhost:8761>.
 - **Gateway** (`gateway-service`, port 9999) : routes `lb://` résolues par Eureka.
 
-| Préfixe Gateway | Service |
+La Gateway aiguille chaque requête vers la partie commande ou la partie requête selon son chemin : le frontend
+garde une adresse par micro-service fonctionnel.
+
+| Préfixe Gateway | Application |
 |---|---|
-| `/customer-service/**` | customer-service |
-| `/inventory-service/**` | inventory-service |
-| `/order-service/**` | order-service |
+| `/customer-service/commands/**` | customer-command-service |
+| `/customer-service/queries/**` | customer-query-service |
+| `/inventory-service/commands/**` | inventory-command-service |
+| `/inventory-service/queries/**` | inventory-query-service |
+| `/order-service/commands/**` | order-command-service |
+| `/order-service/queries/**` | order-query-service |
 | `/analytics-service/**` | analytics-service |
 
 Exemple : `GET http://localhost:9999/inventory-service/queries/products`.
@@ -481,28 +535,41 @@ curl -s -X POST http://localhost:8180/realms/ecom-realm/protocol/openid-connect/
 
 ## 11. Déploiement docker-compose
 
-[`docker-compose.yml`](docker-compose.yml) déploie l'ensemble du système (14 conteneurs) :
+[`docker-compose.yml`](docker-compose.yml) déploie l'ensemble du système (17 conteneurs, projet `ecom-cqrs`) :
 
 | Conteneur | Port | Rôle |
 |---|---|---|
-| mysql | 3306 | bases `customer_db`, `inventory_db`, `order_db` (créées automatiquement) |
+| mysql | 3306 | bases `customer_db`, `inventory_db`, `order_db`, `order_command_db` (créées automatiquement) |
 | axonserver | 8024 / 8124 | event store et bus de messages |
 | kafka | 9092 | broker KRaft |
 | keycloak | 8180 | serveur d'identité |
 | config-service | 8888 | configuration centralisée (monte `config-repo`) |
 | discovery-service | 8761 | Eureka |
 | gateway-service | 9999 | passerelle |
-| customer-service | 8081 | clients |
-| inventory-service | 8082 | inventaire |
-| order-service | 8083 | commandes |
+| customer-command-service / customer-query-service | 8081 / 8091 | clients |
+| inventory-command-service / inventory-query-service | 8082 / 8092 | inventaire |
+| order-command-service / order-query-service | 8083 / 8093 | commandes |
 | analytics-service | 8084 | Kafka Streams |
 | frontend | 3000 | application React |
 
-L'ordre de démarrage est garanti par des `healthcheck` (MySQL, Kafka, Config, Eureka) et `depends_on`.
+L'ordre de démarrage est garanti par des `healthcheck` (MySQL, Kafka, Config, Eureka et les six applications
+CQRS) et `depends_on`.
 
 ```bash
 ./mvnw clean package -DskipTests     # Windows : mvnw.cmd clean package -DskipTests
 docker compose up -d --build
+python scripts/wait-ready.py         # attend les 8 applications dans Eureka et les lectures via la Gateway
+```
+
+Sur un poste de 8 Go, démarrer plutôt par vagues : `bash scripts/start-docker.sh` (infrastructure, puis Config
+et Eureka, puis les parties requête, puis les parties commande, puis Analytics, Gateway et frontend ; chaque vague
+attend l'état `healthy` de la précédente). Les applications CQRS utilisent un heap de 144 Mo.
+
+Jeu de démonstration et vérification de bout en bout, via les API réelles (Gateway + Keycloak) :
+
+```bash
+python scripts/seed-demo.py   # 2 catégories, 5 produits, 3 clients, 4 commandes
+python scripts/smoke.py       # 8 scénarios, résultat dans docs/smoke-result.json
 ```
 
 Puis ouvrir <http://localhost:3000> et se connecter avec `admin1 / 1234`.
@@ -527,10 +594,10 @@ Scénario de démonstration :
 | Module | Test | Ce qui est vérifié |
 |---|---|---|
 | service-common | `KeycloakJwtAuthenticationConverterTest` | conversion des rôles Keycloak en autorités Spring |
-| customer-service | `CustomerAggregateTest` | création, modification, email invalide |
-| inventory-service | `ProductAggregateTest` | sortie de stock, rupture automatique, stock insuffisant, produit abandonné, réapprovisionnement |
-| order-service | `OrderAggregateTest` | création, total avec remise, validations, transitions de statut |
-| order-service | `OrderProcessingSagaTest` | réservation du stock puis activation, restitution du stock à l'abandon, fin de saga |
+| customer-command-service | `CustomerAggregateTest` | création, modification, email invalide |
+| inventory-command-service | `ProductAggregateTest` | sortie de stock, rupture automatique, stock insuffisant, produit abandonné, réapprovisionnement |
+| order-command-service | `OrderAggregateTest` | création, total avec remise, validations, transitions de statut |
+| order-command-service | `OrderProcessingSagaTest` | réservation du stock puis activation, restitution du stock à l'abandon, fin de saga |
 | analytics-service | `OrderAnalyticsTopologyTest` | agrégation par fenêtres de 5 secondes et state store interrogeable |
 
 Résultat : **24 tests, 0 échec**.
