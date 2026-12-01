@@ -22,6 +22,9 @@
         <java.version>17</java.version>
         <spring-cloud.version>2024.0.3</spring-cloud.version>
         <axon.version>4.13.2</axon.version>
+        <!-- le BOM Axon 4.13.2 impose 2025.2.1, qui ne contient plus ConfirmationWithConsistencyMarker
+             (NoClassDefFoundError à l'enregistrement des événements) : Axon 4.13.2 cible la 2026.0.0 -->
+        <axonserver-connector.version>2026.0.0</axonserver-connector.version>
         <springdoc.version>2.8.6</springdoc.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -43,6 +46,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>io.axoniq</groupId>
+                <artifactId>axonserver-connector-java</artifactId>
+                <version>${axonserver-connector.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
