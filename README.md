@@ -595,3 +595,13 @@ Scénario de démonstration :
 | analytics-service | `OrderAnalyticsTopologyTest` | agrégation par fenêtres de 5 secondes et state store interrogeable |
 
 Résultat : **24 tests, 0 échec**.
+
+---
+
+## À suivre ultérieurement
+
+- **Capture Analytics** : refaire la capture de la page « Analytics temps réel » avec plusieurs fenêtres de 5 secondes
+  remplies (rafales de commandes espacées de quelques secondes) sur une machine moins chargée.
+- **Mémoire du déploiement** : les 17 conteneurs demandent beaucoup de mémoire. Sur un poste de 8 Go, limiter la
+  machine virtuelle de Docker (`memory`, `swap` dans `.wslconfig`) et démarrer par vagues avec
+  `bash scripts/start-docker.sh`.
