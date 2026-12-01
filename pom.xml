@@ -34,7 +34,8 @@
         <module>gateway-service</module>
         <module>customer-command-service</module>
         <module>customer-query-service</module>
-        <module>inventory-service</module>
+        <module>inventory-command-service</module>
+        <module>inventory-query-service</module>
         <module>order-service</module>
         <module>analytics-service</module>
     </modules>

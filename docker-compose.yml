@@ -161,12 +161,23 @@ services:
       axonserver:
         condition: service_started
 
-  inventory-service:
+  inventory-command-service:
     <<: *java-service
-    build: ./inventory-service
-    container_name: inventory-service
+    build: ./inventory-command-service
+    container_name: inventory-command-service
     ports:
       - "8082:8082"
+    depends_on:
+      <<: *java-deps
+      axonserver:
+        condition: service_started
+
+  inventory-query-service:
+    <<: *java-service
+    build: ./inventory-query-service
+    container_name: inventory-query-service
+    ports:
+      - "8092:8092"
     depends_on:
       <<: *java-deps
       mysql:

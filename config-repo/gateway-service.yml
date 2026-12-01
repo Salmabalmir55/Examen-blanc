@@ -15,10 +15,17 @@ spring:
             - Path=/customer-service/queries/**
           filters:
             - StripPrefix=1
-        - id: inventory-service
-          uri: lb://inventory-service
+        # Inventory-Service : partie commande et partie requête
+        - id: inventory-command-service
+          uri: lb://inventory-command-service
           predicates:
-            - Path=/inventory-service/**
+            - Path=/inventory-service/commands/**
+          filters:
+            - StripPrefix=1
+        - id: inventory-query-service
+          uri: lb://inventory-query-service
+          predicates:
+            - Path=/inventory-service/queries/**
           filters:
             - StripPrefix=1
         - id: order-service
