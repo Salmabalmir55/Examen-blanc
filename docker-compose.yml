@@ -2,6 +2,9 @@
 #   1) ./mvnw clean package -DskipTests     (construit les jars copiés dans les images)
 #   2) docker compose up -d --build
 # Frontend : http://localhost:3000 (admin1 / 1234 ou user1 / 1234)
+# Les tailles de heap sont réduites pour que le système complet tienne sur un poste de 8 Go.
+
+x-jvm-small: &jvm-small "-Xms64m -Xmx192m -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=48m -XX:MaxMetaspaceSize=160m"
 
 x-java-service: &java-service
   restart: on-failure
@@ -15,6 +18,7 @@ x-java-service: &java-service
     KAFKA_BOOTSTRAP_SERVERS: kafka:29092
     KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom-realm/protocol/openid-connect/certs
     SECURITY_ENABLED: "true"
+    JAVA_TOOL_OPTIONS: *jvm-small
   depends_on: &java-deps
     config-service:
       condition: service_healthy
@@ -28,6 +32,7 @@ services:
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
+    command: --performance-schema=OFF --innodb-buffer-pool-size=64M
     ports:
       - "3306:3306"
     volumes:
@@ -44,6 +49,7 @@ services:
     environment:
       AXONIQ_AXONSERVER_STANDALONE: "true"
       AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx256m -XX:+UseSerialGC"
     ports:
       - "8024:8024"   # console web
       - "8124:8124"   # gRPC
@@ -69,6 +75,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_HEAP_OPTS: "-Xms128m -Xmx256m"
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list"]
       interval: 15s
@@ -83,6 +90,7 @@ services:
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      JAVA_OPTS_KC_HEAP: "-Xms64m -Xmx384m"
     ports:
       - "8180:8080"
     volumes:
@@ -94,6 +102,7 @@ services:
     container_name: config-service
     environment:
       CONFIG_REPO_LOCATION: file:/config-repo/
+      JAVA_TOOL_OPTIONS: *jvm-small
     volumes:
       - ./config-repo:/config-repo:ro
     ports:
@@ -107,6 +116,8 @@ services:
   discovery-service:
     build: ./discovery-service
     container_name: discovery-service
+    environment:
+      JAVA_TOOL_OPTIONS: *jvm-small
     ports:
       - "8761:8761"
     healthcheck:
