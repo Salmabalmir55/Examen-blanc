@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-07T01:21:02",
+  "reussis": 8,
+  "total": 8,
+  "scenarios": [
+    {
+      "scenario": "Sécurité : jeton obligatoire et rôles USER / ADMIN",
+      "status": "OK",
+      "details": {
+        "sansJeton": 401,
+        "lectureUser": 200,
+        "ecritureCategorieUser": 403
+      },
+      "durationMs": 5407
+    },
+    {
+      "scenario": "Customer : commande -> événement -> projection MySQL",
+      "status": "OK",
+      "details": {
+        "id": "5d5de6d5-0602-4912-8e0f-1eddac89394c",
+        "nomProjete": "Client test 38b979",
+        "emailInvalide": 400
+      },
+      "durationMs": 22837
+    },
+    {
+      "scenario": "Inventory : catégorie, produit et règles de stock",
+      "status": "OK",
+      "details": {
+        "categorie": "f78d24e1-ca82-416c-a87d-6ded8f7143f1",
+        "produit": "ebf0040a-5fe3-4caf-bb43-8df94d179bc0",
+        "etat": "DISPONIBLE",
+        "categorieInconnue": 404
+      },
+      "durationMs": 14223
+    },
+    {
+      "scenario": "Order : saga de réservation du stock puis activation",
+      "status": "OK",
+      "details": {
+        "commande": "be9a7953-31f7-4fa4-9955-90108c2a885c",
+        "statut": "ACTIVEE",
+        "total": 180.0,
+        "stockRestant": 3
+      },
+      "durationMs": 3944
+    },
+    {
+      "scenario": "Order : stock insuffisant -> compensation et ABANDONNEE",
+      "status": "OK",
+      "details": {
+        "commande": "138d2831-6374-400a-84ba-aacc7e649d6e",
+        "statut": "ABANDONNEE",
+        "motif": "Réservation du stock impossible : Stock insuffisant pour Produit test : 3 disponible(s), 99 demandé(s)",
+        "stockInchange": 3
+      },
+      "durationMs": 4737
+    },
+    {
+      "scenario": "Order : cycle de vie et transition interdite",
+      "status": "OK",
+      "details": {
+        "statutFinal": "LIVREE",
+        "abandonApresLivraison": 400,
+        "evenements": [
+          "OrderCreatedEvent",
+          "OrderStatusChangedEvent",
+          "OrderStatusChangedEvent",
+          "OrderStatusChangedEvent",
+          "OrderStatusChangedEvent"
+        ]
+      },
+      "durationMs": 2748
+    },
+    {
+      "scenario": "Analytics : Kafka Streams, fenêtres de 5 secondes",
+      "status": "OK",
+      "details": {
+        "fenetres": 1,
+        "derniere": {
+          "windowStart": "2026-12-07T01:20:55Z",
+          "windowEnd": "2026-12-07T01:21:00Z",
+          "count": 1,
+          "total": 9900.0,
+          "average": 9900.0
+        }
+      },
+      "durationMs": 449
+    },
+    {
+      "scenario": "Event Sourcing : journal des événements d'un agrégat",
+      "status": "OK",
+      "details": {
+        "evenementsProduit": [
+          "ProductCreatedEvent",
+          "ProductStockDecreasedEvent"
+        ]
+      },
+      "durationMs": 508
+    }
+  ]
+}
