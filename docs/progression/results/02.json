@@ -1,0 +1,38 @@
+{
+  "step": 2,
+  "title": "Messages du domaine client",
+  "commit": "f2e77c9",
+  "commitDate": "30/11/2026 16:06",
+  "commitSubject": "feat(common-api): commandes, événements et requêtes du domaine client",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "customers.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 3,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nCustomerAggregateTest (customer-command-service) : 3 tests, 0 échec, 0 erreur\n  ✔ creerUnClientEmetCustomerCreatedEvent\n  ✔ emailInvalideEstRefuse\n  ✔ modifierUnClientEmetCustomerUpdatedEvent"
+    }
+  ]
+}

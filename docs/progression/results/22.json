@@ -1,0 +1,73 @@
+{
+  "step": 22,
+  "title": "Inventory-Service : Command et Query séparés",
+  "commit": "16232dc",
+  "commitDate": "01/12/2026 09:41",
+  "commitSubject": "refactor(inventory): séparer Inventory-Service en deux applications Command et Query indépendantes",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "swagger-customer-command.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 7,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nProductAggregateTest (inventory-command-service) : 7 tests, 0 échec, 0 erreur\n  ✔ produitSansStockNePeutPasEtreDeclareDisponible\n  ✔ reapprovisionnerUnProduitEnRuptureLeRendDisponible\n  ✔ stockInsuffisantEstRefuse\n  ✔ viderLeStockPasseLeProduitEnRupture\n  ✔ sortieDeStockDiminueLaQuantite\n  ✔ produitSansStockEstCreeEnRupture\n  ✔ produitAbandonneNePeutPasEtreCommande"
+    },
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "2/2",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Inventory : catégorie, produit et règles de stock",
+          "OK",
+          "{\"categorie\": \"f78d24e1-ca82-416c-a87d-6ded8f7143f1\", \"produit\": \"ebf0040a-5fe3-4caf-bb43-8df94d179bc0\", \"etat\": \"DISPONIBLE\", \"categorieInconnue\": 40"
+        ],
+        [
+          "Event Sourcing : journal des événements d'un agrégat",
+          "OK",
+          "{\"evenementsProduit\": [\"ProductCreatedEvent\", \"ProductStockDecreasedEvent\"]}"
+        ]
+      ]
+    }
+  ]
+}

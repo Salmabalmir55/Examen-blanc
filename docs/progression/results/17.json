@@ -1,0 +1,154 @@
+{
+  "step": 17,
+  "title": "Docker Compose du système complet",
+  "commit": "d191f48",
+  "commitDate": "30/11/2026 17:39",
+  "commitSubject": "feat(docker): docker-compose de déploiement du système complet",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "docker compose ps (15 conteneurs)",
+      "columns": [
+        "Conteneur",
+        "État",
+        "Port publié"
+      ],
+      "rows": [
+        [
+          "analytics-service",
+          "Up About an hour",
+          "0.0.0.0:8084->8084/tcp"
+        ],
+        [
+          "axonserver",
+          "Up About an hour",
+          "0.0.0.0:8024->8024/tcp"
+        ],
+        [
+          "config-service",
+          "Up About an hour (healthy)",
+          "0.0.0.0:8888->8888/tcp"
+        ],
+        [
+          "customer-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8081->8081/tcp"
+        ],
+        [
+          "customer-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8091->8091/tcp"
+        ],
+        [
+          "discovery-service",
+          "Up About an hour (healthy)",
+          "0.0.0.0:8761->8761/tcp"
+        ],
+        [
+          "frontend",
+          "Up About an hour",
+          "0.0.0.0:3000->80/tcp"
+        ],
+        [
+          "gateway-service",
+          "Up About an hour",
+          "0.0.0.0:9999->9999/tcp"
+        ],
+        [
+          "inventory-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8082->8082/tcp"
+        ],
+        [
+          "inventory-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8092->8092/tcp"
+        ],
+        [
+          "kafka",
+          "Up About an hour (healthy)",
+          "0.0.0.0:9092->9092/tcp"
+        ],
+        [
+          "keycloak",
+          "Up About an hour",
+          "0.0.0.0:8180->8080/tcp"
+        ],
+        [
+          "mysql",
+          "Up About an hour (healthy)",
+          "0.0.0.0:3306->3306/tcp"
+        ],
+        [
+          "order-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8083->8083/tcp"
+        ],
+        [
+          "order-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8093->8093/tcp"
+        ]
+      ]
+    }
+  ],
+  "test": [
+    {
+      "kind": "code",
+      "heading": "python scripts/wait-ready.py",
+      "text": "Système prêt : 8 applications UP dans Eureka, lectures servies par la Gateway."
+    },
+    {
+      "kind": "table",
+      "heading": "Applications UP dans Eureka",
+      "columns": [
+        "Application",
+        "Statut",
+        "Port"
+      ],
+      "rows": [
+        [
+          "ANALYTICS-SERVICE",
+          "UP",
+          8084
+        ],
+        [
+          "CUSTOMER-COMMAND-SERVICE",
+          "UP",
+          8081
+        ],
+        [
+          "CUSTOMER-QUERY-SERVICE",
+          "UP",
+          8091
+        ],
+        [
+          "GATEWAY-SERVICE",
+          "UP",
+          9999
+        ],
+        [
+          "INVENTORY-COMMAND-SERVICE",
+          "UP",
+          8082
+        ],
+        [
+          "INVENTORY-QUERY-SERVICE",
+          "UP",
+          8092
+        ],
+        [
+          "ORDER-COMMAND-SERVICE",
+          "UP",
+          8083
+        ],
+        [
+          "ORDER-QUERY-SERVICE",
+          "UP",
+          8093
+        ]
+      ]
+    }
+  ]
+}

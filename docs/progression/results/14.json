@@ -1,0 +1,68 @@
+{
+  "step": 14,
+  "title": "Analytics temps réel Kafka Streams",
+  "commit": "8dd8b2f",
+  "commitDate": "30/11/2026 17:22",
+  "commitSubject": "feat(analytics-service): analyse temps réel Kafka Streams sur fenêtres de 5 secondes",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "analytics.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 2,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nOrderAnalyticsTopologyTest (analytics-service) : 2 tests, 0 échec, 0 erreur\n  ✔ leStoreFenetreEstInterrogeable\n  ✔ compteEtTotaliseLesCommandesParFenetreDeCinqSecondes"
+    },
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "1/1",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Analytics : Kafka Streams, fenêtres de 5 secondes",
+          "OK",
+          "{\"fenetres\": 1, \"derniere\": {\"windowStart\": \"2026-12-07T01:20:55Z\", \"windowEnd\": \"2026-12-07T01:21:00Z\", \"count\": 1, \"total\": 9900.0, \"average\": 9900."
+        ]
+      ]
+    }
+  ]
+}

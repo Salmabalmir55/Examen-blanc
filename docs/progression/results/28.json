@@ -1,0 +1,77 @@
+{
+  "step": 28,
+  "title": "Captures et documentation",
+  "commit": "ce commit",
+  "commitDate": "—",
+  "commitSubject": "Captures et progression illustrée",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "README.md : sections du rapport d'examen",
+      "columns": [
+        "Section",
+        "Contenu"
+      ],
+      "rows": [
+        [
+          "Sommaire",
+          "voir README.md"
+        ],
+        [
+          "Organisation du projet",
+          "voir README.md"
+        ],
+        [
+          "1. Architecture technique",
+          "voir README.md"
+        ],
+        [
+          "2. Diagramme de classes global",
+          "voir README.md"
+        ],
+        [
+          "3. Déploiement d'Axon Server et de Kafka",
+          "voir README.md"
+        ],
+        [
+          "4. Customer-Service",
+          "voir README.md"
+        ],
+        [
+          "5. Inventory-Service",
+          "voir README.md"
+        ],
+        [
+          "6. Order-Service",
+          "voir README.md"
+        ],
+        [
+          "7. Services techniques : Gateway, Eureka, Config",
+          "voir README.md"
+        ],
+        [
+          "8. Analytics temps réel avec Kafka Streams",
+          "voir README.md"
+        ],
+        [
+          "9. Frontend React",
+          "voir README.md"
+        ],
+        [
+          "10. Sécurité OAuth2 / OIDC avec Keycloak",
+          "voir README.md"
+        ],
+        [
+          "11. Déploiement docker-compose",
+          "voir README.md"
+        ],
+        [
+          "12. Tests",
+          "voir README.md"
+        ]
+      ]
+    }
+  ],
+  "test": "axon-console.png"
+}

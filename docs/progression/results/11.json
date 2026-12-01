@@ -1,0 +1,46 @@
+{
+  "step": 11,
+  "title": "Projection des commandes et publication Kafka",
+  "commit": "efa1106",
+  "commitDate": "30/11/2026 17:04",
+  "commitSubject": "feat(order-service): projection des commandes et publication sur Kafka",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "order-events.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "2/2",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Order : cycle de vie et transition interdite",
+          "OK",
+          "{\"statutFinal\": \"LIVREE\", \"abandonApresLivraison\": 400, \"evenements\": [\"OrderCreatedEvent\", \"OrderStatusChangedEvent\", \"OrderStatusChangedEvent\", \"Ord"
+        ],
+        [
+          "Event Sourcing : journal des événements d'un agrégat",
+          "OK",
+          "{\"evenementsProduit\": [\"ProductCreatedEvent\", \"ProductStockDecreasedEvent\"]}"
+        ]
+      ]
+    }
+  ]
+}

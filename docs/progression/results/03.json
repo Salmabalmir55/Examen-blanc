@@ -1,0 +1,38 @@
+{
+  "step": 3,
+  "title": "Messages du domaine inventaire",
+  "commit": "b05644e",
+  "commitDate": "30/11/2026 16:11",
+  "commitSubject": "feat(common-api): messages du domaine inventaire (catégories, produits, stock)",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "inventory.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 7,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nProductAggregateTest (inventory-command-service) : 7 tests, 0 échec, 0 erreur\n  ✔ produitSansStockNePeutPasEtreDeclareDisponible\n  ✔ reapprovisionnerUnProduitEnRuptureLeRendDisponible\n  ✔ stockInsuffisantEstRefuse\n  ✔ viderLeStockPasseLeProduitEnRupture\n  ✔ sortieDeStockDiminueLaQuantite\n  ✔ produitSansStockEstCreeEnRupture\n  ✔ produitAbandonneNePeutPasEtreCommande"
+    }
+  ]
+}

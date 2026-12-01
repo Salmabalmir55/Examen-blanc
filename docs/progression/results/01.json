@@ -1,0 +1,75 @@
+{
+  "step": 1,
+  "title": "Fondations Maven multi-modules",
+  "commit": "86d0c9e",
+  "commitDate": "30/11/2026 16:01",
+  "commitSubject": "chore: initialiser le projet Maven multi-modules (Spring Boot 3.4, Spring Cloud 2024, Axon 4.13)",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "12 modules Maven",
+      "columns": [
+        "Module",
+        "Type"
+      ],
+      "rows": [
+        [
+          "analytics-service",
+          "application Spring Boot"
+        ],
+        [
+          "common-api",
+          "bibliothèque"
+        ],
+        [
+          "config-service",
+          "application Spring Boot"
+        ],
+        [
+          "customer-command-service",
+          "application Spring Boot"
+        ],
+        [
+          "customer-query-service",
+          "application Spring Boot"
+        ],
+        [
+          "discovery-service",
+          "application Spring Boot"
+        ],
+        [
+          "gateway-service",
+          "application Spring Boot"
+        ],
+        [
+          "inventory-command-service",
+          "application Spring Boot"
+        ],
+        [
+          "inventory-query-service",
+          "application Spring Boot"
+        ],
+        [
+          "order-command-service",
+          "application Spring Boot"
+        ],
+        [
+          "order-query-service",
+          "application Spring Boot"
+        ],
+        [
+          "service-common",
+          "bibliothèque"
+        ]
+      ]
+    }
+  ],
+  "test": [
+    {
+      "kind": "code",
+      "heading": "Construction complète",
+      "text": "$ ./mvnw verify\nReactor Summary for ecom-cqrs-app 1.0.0:\n  ecom-cqrs-app                SUCCESS\n  analytics-service            SUCCESS\n  common-api                   SUCCESS\n  config-service               SUCCESS\n  customer-command-service     SUCCESS\n  customer-query-service       SUCCESS\n  discovery-service            SUCCESS\n  gateway-service              SUCCESS\n  inventory-command-service    SUCCESS\n  inventory-query-service      SUCCESS\n  order-command-service        SUCCESS\n  order-query-service          SUCCESS\n  service-common               SUCCESS\nBUILD SUCCESS"
+    }
+  ]
+}

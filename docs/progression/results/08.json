@@ -1,0 +1,41 @@
+{
+  "step": 8,
+  "title": "Projection MySQL de l'inventaire",
+  "commit": "b8bbbcb",
+  "commitDate": "30/11/2026 16:45",
+  "commitSubject": "feat(inventory-service): projection MySQL et requêtes des catégories et produits",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "inventory.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "1/1",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Inventory : catégorie, produit et règles de stock",
+          "OK",
+          "{\"categorie\": \"f78d24e1-ca82-416c-a87d-6ded8f7143f1\", \"produit\": \"ebf0040a-5fe3-4caf-bb43-8df94d179bc0\", \"etat\": \"DISPONIBLE\", \"categorieInconnue\": 40"
+        ]
+      ]
+    }
+  ]
+}

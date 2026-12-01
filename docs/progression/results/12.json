@@ -1,0 +1,80 @@
+{
+  "step": 12,
+  "title": "Config Service et annuaire Eureka",
+  "commit": "31e5545",
+  "commitDate": "30/11/2026 17:09",
+  "commitSubject": "feat(config-service, discovery-service): configuration centralisée et annuaire Eureka",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "eureka.png",
+  "test": [
+    {
+      "kind": "table",
+      "heading": "GET http://localhost:8888/order-query-service/default",
+      "columns": [
+        "Source de configuration",
+        "Propriétés"
+      ],
+      "rows": [
+        [
+          "order-query-service.yml",
+          6
+        ],
+        [
+          "application.yml",
+          14
+        ]
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "Applications UP dans Eureka",
+      "columns": [
+        "Application",
+        "Statut",
+        "Port"
+      ],
+      "rows": [
+        [
+          "ANALYTICS-SERVICE",
+          "UP",
+          8084
+        ],
+        [
+          "CUSTOMER-COMMAND-SERVICE",
+          "UP",
+          8081
+        ],
+        [
+          "CUSTOMER-QUERY-SERVICE",
+          "UP",
+          8091
+        ],
+        [
+          "GATEWAY-SERVICE",
+          "UP",
+          9999
+        ],
+        [
+          "INVENTORY-COMMAND-SERVICE",
+          "UP",
+          8082
+        ],
+        [
+          "INVENTORY-QUERY-SERVICE",
+          "UP",
+          8092
+        ],
+        [
+          "ORDER-COMMAND-SERVICE",
+          "UP",
+          8083
+        ],
+        [
+          "ORDER-QUERY-SERVICE",
+          "UP",
+          8093
+        ]
+      ]
+    }
+  ]
+}

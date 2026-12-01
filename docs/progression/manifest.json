@@ -1,0 +1,282 @@
+[
+  {
+    "step": 1,
+    "title": "Fondations Maven multi-modules",
+    "commit": "86d0c9e",
+    "commitSubject": "chore: initialiser le projet Maven multi-modules (Spring Boot 3.4, Spring Cloud 2024, Axon 4.13)",
+    "functionImage": "images/01-function.png",
+    "testImage": "images/01-test.png",
+    "result": "results/01.json",
+    "page": "01.md"
+  },
+  {
+    "step": 2,
+    "title": "Messages du domaine client",
+    "commit": "f2e77c9",
+    "commitSubject": "feat(common-api): commandes, événements et requêtes du domaine client",
+    "functionImage": "images/02-function.png",
+    "testImage": "images/02-test.png",
+    "result": "results/02.json",
+    "page": "02.md"
+  },
+  {
+    "step": 3,
+    "title": "Messages du domaine inventaire",
+    "commit": "b05644e",
+    "commitSubject": "feat(common-api): messages du domaine inventaire (catégories, produits, stock)",
+    "functionImage": "images/03-function.png",
+    "testImage": "images/03-test.png",
+    "result": "results/03.json",
+    "page": "03.md"
+  },
+  {
+    "step": 4,
+    "title": "Messages du domaine commande et cycle de vie",
+    "commit": "4732cf8",
+    "commitSubject": "feat(common-api): messages du domaine commande et cycle de vie des statuts",
+    "functionImage": "images/04-function.png",
+    "testImage": "images/04-test.png",
+    "result": "results/04.json",
+    "page": "04.md"
+  },
+  {
+    "step": 5,
+    "title": "Sécurité OAuth2 / JWT commune",
+    "commit": "098ba24",
+    "commitSubject": "feat(service-common): sécurité OAuth2/JWT Keycloak, gestion des erreurs et OpenAPI",
+    "functionImage": "images/05-function.png",
+    "testImage": "images/05-test.png",
+    "result": "results/05.json",
+    "page": "05.md"
+  },
+  {
+    "step": 6,
+    "title": "Customer-Service en CQRS et Event Sourcing",
+    "commit": "5431c5b",
+    "commitSubject": "feat(customer-service): micro-service clients en CQRS et Event Sourcing",
+    "functionImage": "images/06-function.png",
+    "testImage": "images/06-test.png",
+    "result": "results/06.json",
+    "page": "06.md"
+  },
+  {
+    "step": 7,
+    "title": "Agrégats catégorie et produit",
+    "commit": "7f617e7",
+    "commitSubject": "feat(inventory-service): agrégats catégorie et produit avec règles de stock",
+    "functionImage": "images/07-function.png",
+    "testImage": "images/07-test.png",
+    "result": "results/07.json",
+    "page": "07.md"
+  },
+  {
+    "step": 8,
+    "title": "Projection MySQL de l'inventaire",
+    "commit": "b8bbbcb",
+    "commitSubject": "feat(inventory-service): projection MySQL et requêtes des catégories et produits",
+    "functionImage": "images/08-function.png",
+    "testImage": "images/08-test.png",
+    "result": "results/08.json",
+    "page": "08.md"
+  },
+  {
+    "step": 9,
+    "title": "Agrégat commande et contrôleur d'écriture",
+    "commit": "398a921",
+    "commitSubject": "feat(order-service): agrégat commande et contrôleur d'écriture",
+    "functionImage": "images/09-function.png",
+    "testImage": "images/09-test.png",
+    "result": "results/09.json",
+    "page": "09.md"
+  },
+  {
+    "step": 10,
+    "title": "Saga de réservation du stock",
+    "commit": "0fad472",
+    "commitSubject": "feat(order-service): saga de réservation du stock avec compensation",
+    "functionImage": "images/10-function.png",
+    "testImage": "images/10-test.png",
+    "result": "results/10.json",
+    "page": "10.md"
+  },
+  {
+    "step": 11,
+    "title": "Projection des commandes et publication Kafka",
+    "commit": "efa1106",
+    "commitSubject": "feat(order-service): projection des commandes et publication sur Kafka",
+    "functionImage": "images/11-function.png",
+    "testImage": "images/11-test.png",
+    "result": "results/11.json",
+    "page": "11.md"
+  },
+  {
+    "step": 12,
+    "title": "Config Service et annuaire Eureka",
+    "commit": "31e5545",
+    "commitSubject": "feat(config-service, discovery-service): configuration centralisée et annuaire Eureka",
+    "functionImage": "images/12-function.png",
+    "testImage": "images/12-test.png",
+    "result": "results/12.json",
+    "page": "12.md"
+  },
+  {
+    "step": 13,
+    "title": "Gateway sécurisée et routage",
+    "commit": "8038f5a",
+    "commitSubject": "feat(gateway-service): passerelle sécurisée avec routage et CORS",
+    "functionImage": "images/13-function.png",
+    "testImage": "images/13-test.png",
+    "result": "results/13.json",
+    "page": "13.md"
+  },
+  {
+    "step": 14,
+    "title": "Analytics temps réel Kafka Streams",
+    "commit": "8dd8b2f",
+    "commitSubject": "feat(analytics-service): analyse temps réel Kafka Streams sur fenêtres de 5 secondes",
+    "functionImage": "images/14-function.png",
+    "testImage": "images/14-test.png",
+    "result": "results/14.json",
+    "page": "14.md"
+  },
+  {
+    "step": 15,
+    "title": "Realm Keycloak ecom-realm",
+    "commit": "4a1edcd",
+    "commitSubject": "feat(keycloak): realm ecom-realm avec rôles USER/ADMIN et client OIDC",
+    "functionImage": "images/15-function.png",
+    "testImage": "images/15-test.png",
+    "result": "results/15.json",
+    "page": "15.md"
+  },
+  {
+    "step": 16,
+    "title": "Frontend React sécurisé par Keycloak",
+    "commit": "3dbd9ea",
+    "commitSubject": "feat(frontend): application React sécurisée par Keycloak",
+    "functionImage": "images/16-function.png",
+    "testImage": "images/16-test.png",
+    "result": "results/16.json",
+    "page": "16.md"
+  },
+  {
+    "step": 17,
+    "title": "Docker Compose du système complet",
+    "commit": "d191f48",
+    "commitSubject": "feat(docker): docker-compose de déploiement du système complet",
+    "functionImage": "images/17-function.png",
+    "testImage": "images/17-test.png",
+    "result": "results/17.json",
+    "page": "17.md"
+  },
+  {
+    "step": 18,
+    "title": "Rapport d'examen",
+    "commit": "af0acee",
+    "commitSubject": "docs: rapport d'examen (architecture, diagramme de classes, déploiement, tests)",
+    "functionImage": "images/18-function.png",
+    "testImage": "images/18-test.png",
+    "result": "results/18.json",
+    "page": "18.md"
+  },
+  {
+    "step": 19,
+    "title": "Mémoire des JVM sur un poste de 8 Go",
+    "commit": "9860185",
+    "commitSubject": "perf(docker): limiter la mémoire des JVM pour faire tenir le système sur un poste de 8 Go",
+    "functionImage": "images/19-function.png",
+    "testImage": "images/19-test.png",
+    "result": "results/19.json",
+    "page": "19.md"
+  },
+  {
+    "step": 20,
+    "title": "Thème bleu du frontend",
+    "commit": "32e4d87",
+    "commitSubject": "style(frontend): thème bleu (barre de navigation, cartes, tableaux, graphique)",
+    "functionImage": "images/20-function.png",
+    "testImage": "images/20-test.png",
+    "result": "results/20.json",
+    "page": "20.md"
+  },
+  {
+    "step": 21,
+    "title": "Customer-Service : Command et Query séparés",
+    "commit": "e72a10d",
+    "commitSubject": "refactor(customer): séparer Customer-Service en deux applications Command et Query indépendantes",
+    "functionImage": "images/21-function.png",
+    "testImage": "images/21-test.png",
+    "result": "results/21.json",
+    "page": "21.md"
+  },
+  {
+    "step": 22,
+    "title": "Inventory-Service : Command et Query séparés",
+    "commit": "16232dc",
+    "commitSubject": "refactor(inventory): séparer Inventory-Service en deux applications Command et Query indépendantes",
+    "functionImage": "images/22-function.png",
+    "testImage": "images/22-test.png",
+    "result": "results/22.json",
+    "page": "22.md"
+  },
+  {
+    "step": 23,
+    "title": "Order-Service : Command et Query séparés",
+    "commit": "02bf923",
+    "commitSubject": "refactor(order): séparer Order-Service en partie Command (agrégat, saga) et partie Query (projection, Kafka)",
+    "functionImage": "images/23-function.png",
+    "testImage": "images/23-test.png",
+    "result": "results/23.json",
+    "page": "23.md"
+  },
+  {
+    "step": 24,
+    "title": "Démarrage progressif et healthchecks CQRS",
+    "commit": "7304a10",
+    "commitSubject": "feat(docker): 17 conteneurs CQRS avec healthchecks et démarrage progressif par vagues",
+    "functionImage": "images/24-function.png",
+    "testImage": "images/24-test.png",
+    "result": "results/24.json",
+    "page": "24.md"
+  },
+  {
+    "step": 25,
+    "title": "Connecteur Axon Server 2026.0.0",
+    "commit": "96d1890",
+    "commitSubject": "fix(deps): imposer le connecteur Axon Server 2026.0.0 requis par Axon 4.13.2",
+    "functionImage": "images/25-function.png",
+    "testImage": "images/25-test.png",
+    "result": "results/25.json",
+    "page": "25.md"
+  },
+  {
+    "step": 26,
+    "title": "Réponses de liste typées",
+    "commit": "1077a49",
+    "commitSubject": "fix(query): réponses de liste typées pour conserver les DTO à travers Axon Server",
+    "functionImage": "images/26-function.png",
+    "testImage": "images/26-test.png",
+    "result": "results/26.json",
+    "page": "26.md"
+  },
+  {
+    "step": 27,
+    "title": "Scripts de démonstration et de vérification",
+    "commit": "ab8f5bb",
+    "commitSubject": "test(scripts): jeu de démonstration et vérification de bout en bout par la Gateway (8 scénarios)",
+    "functionImage": "images/27-function.png",
+    "testImage": "images/27-test.png",
+    "result": "results/27.json",
+    "page": "27.md"
+  },
+  {
+    "step": 28,
+    "title": "Captures et documentation",
+    "commit": "ce commit",
+    "commitSubject": "Captures et progression illustrée",
+    "functionImage": "images/28-function.png",
+    "testImage": "images/28-test.png",
+    "result": "results/28.json",
+    "page": "28.md"
+  }
+]

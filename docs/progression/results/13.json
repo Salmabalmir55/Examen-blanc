@@ -1,0 +1,126 @@
+{
+  "step": 13,
+  "title": "Gateway sécurisée et routage",
+  "commit": "8038f5a",
+  "commitDate": "30/11/2026 17:14",
+  "commitSubject": "feat(gateway-service): passerelle sécurisée avec routage et CORS",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "Routes de la Gateway (config-repo/gateway-service.yml)",
+      "columns": [
+        "Propriété",
+        "Valeur"
+      ],
+      "rows": [
+        [
+          "spring.cloud.gateway.routes[0].uri",
+          "lb://customer-command-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[0].predicates[0]",
+          "Path=/customer-service/commands/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[1].uri",
+          "lb://customer-query-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[1].predicates[0]",
+          "Path=/customer-service/queries/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[2].uri",
+          "lb://inventory-command-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[2].predicates[0]",
+          "Path=/inventory-service/commands/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[3].uri",
+          "lb://inventory-query-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[3].predicates[0]",
+          "Path=/inventory-service/queries/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[4].uri",
+          "lb://order-command-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[4].predicates[0]",
+          "Path=/order-service/commands/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[5].uri",
+          "lb://order-query-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[5].predicates[0]",
+          "Path=/order-service/queries/**"
+        ],
+        [
+          "spring.cloud.gateway.routes[6].uri",
+          "lb://analytics-service"
+        ],
+        [
+          "spring.cloud.gateway.routes[6].predicates[0]",
+          "Path=/analytics-service/**"
+        ]
+      ]
+    }
+  ],
+  "test": [
+    {
+      "kind": "table",
+      "heading": "Appels réels à travers la Gateway (port 9999)",
+      "columns": [
+        "Requête",
+        "Méthode",
+        "Chemin",
+        "HTTP"
+      ],
+      "rows": [
+        [
+          "GET clients sans jeton",
+          "GET",
+          "/customer-service/queries/customers",
+          401
+        ],
+        [
+          "GET clients (user1)",
+          "GET",
+          "/customer-service/queries/customers",
+          200
+        ],
+        [
+          "POST catégorie (user1)",
+          "POST",
+          "/inventory-service/commands/categories",
+          403
+        ],
+        [
+          "GET produits (admin1)",
+          "GET",
+          "/inventory-service/queries/products",
+          200
+        ],
+        [
+          "GET commandes (admin1)",
+          "GET",
+          "/order-service/queries/orders",
+          200
+        ],
+        [
+          "GET fenêtres analytics (user1)",
+          "GET",
+          "/analytics-service/analytics/stats?seconds=60",
+          200
+        ]
+      ]
+    }
+  ]
+}

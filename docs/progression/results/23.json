@@ -1,0 +1,78 @@
+{
+  "step": 23,
+  "title": "Order-Service : Command et Query séparés",
+  "commit": "02bf923",
+  "commitDate": "01/12/2026 10:03",
+  "commitSubject": "refactor(order): séparer Order-Service en partie Command (agrégat, saga) et partie Query (projection, Kafka)",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "swagger-order-query.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 10,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nOrderAggregateTest (order-command-service) : 7 tests, 0 échec, 0 erreur\n  ✔ uneCommandeCreeeNePeutPasEtreLivree\n  ✔ creerUneCommandeEmetOrderCreatedEvent\n  ✔ leTotalTientCompteDeLaRemise\n  ✔ activerUneCommandeCreee\n  ✔ uneCommandeExpedieeNePeutPlusEtreAbandonnee\n  ✔ commandeSansLigneEstRefusee\n  ✔ remiseHorsBornesEstRefusee\nOrderProcessingSagaTest (order-command-service) : 3 tests, 0 échec, 0 erreur\n  ✔ commandeActiveePuisAbandonneeRestitueLeStock\n  ✔ commandeCreeeReserveLeStockPuisActiveLaCommande\n  ✔ commandeLivreeTermineLaSaga"
+    },
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "3/3",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Order : saga de réservation du stock puis activation",
+          "OK",
+          "{\"commande\": \"be9a7953-31f7-4fa4-9955-90108c2a885c\", \"statut\": \"ACTIVEE\", \"total\": 180.0, \"stockRestant\": 3}"
+        ],
+        [
+          "Order : stock insuffisant -> compensation et ABANDONNEE",
+          "OK",
+          "{\"commande\": \"138d2831-6374-400a-84ba-aacc7e649d6e\", \"statut\": \"ABANDONNEE\", \"motif\": \"Réservation du stock impossible : Stock insuffisant pour Produi"
+        ],
+        [
+          "Order : cycle de vie et transition interdite",
+          "OK",
+          "{\"statutFinal\": \"LIVREE\", \"abandonApresLivraison\": 400, \"evenements\": [\"OrderCreatedEvent\", \"OrderStatusChangedEvent\", \"OrderStatusChangedEvent\", \"Ord"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "step": 7,
+  "title": "Agrégats catégorie et produit",
+  "commit": "7f617e7",
+  "commitDate": "30/11/2026 16:40",
+  "commitSubject": "feat(inventory-service): agrégats catégorie et produit avec règles de stock",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "product-events.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 7,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nProductAggregateTest (inventory-command-service) : 7 tests, 0 échec, 0 erreur\n  ✔ produitSansStockNePeutPasEtreDeclareDisponible\n  ✔ reapprovisionnerUnProduitEnRuptureLeRendDisponible\n  ✔ stockInsuffisantEstRefuse\n  ✔ viderLeStockPasseLeProduitEnRupture\n  ✔ sortieDeStockDiminueLaQuantite\n  ✔ produitSansStockEstCreeEnRupture\n  ✔ produitAbandonneNePeutPasEtreCommande"
+    }
+  ]
+}

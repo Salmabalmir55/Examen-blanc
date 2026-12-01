@@ -1,0 +1,76 @@
+{
+  "step": 27,
+  "title": "Scripts de démonstration et de vérification",
+  "commit": "ab8f5bb",
+  "commitDate": "01/12/2026 11:34",
+  "commitSubject": "test(scripts): jeu de démonstration et vérification de bout en bout par la Gateway (8 scénarios)",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "orders.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "8/8",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Sécurité : jeton obligatoire et rôles USER / ADMIN",
+          "OK",
+          "{\"sansJeton\": 401, \"lectureUser\": 200, \"ecritureCategorieUser\": 403}"
+        ],
+        [
+          "Customer : commande -> événement -> projection MySQL",
+          "OK",
+          "{\"id\": \"5d5de6d5-0602-4912-8e0f-1eddac89394c\", \"nomProjete\": \"Client test 38b979\", \"emailInvalide\": 400}"
+        ],
+        [
+          "Inventory : catégorie, produit et règles de stock",
+          "OK",
+          "{\"categorie\": \"f78d24e1-ca82-416c-a87d-6ded8f7143f1\", \"produit\": \"ebf0040a-5fe3-4caf-bb43-8df94d179bc0\", \"etat\": \"DISPONIBLE\", \"categorieInconnue\": 40"
+        ],
+        [
+          "Order : saga de réservation du stock puis activation",
+          "OK",
+          "{\"commande\": \"be9a7953-31f7-4fa4-9955-90108c2a885c\", \"statut\": \"ACTIVEE\", \"total\": 180.0, \"stockRestant\": 3}"
+        ],
+        [
+          "Order : stock insuffisant -> compensation et ABANDONNEE",
+          "OK",
+          "{\"commande\": \"138d2831-6374-400a-84ba-aacc7e649d6e\", \"statut\": \"ABANDONNEE\", \"motif\": \"Réservation du stock impossible : Stock insuffisant pour Produi"
+        ],
+        [
+          "Order : cycle de vie et transition interdite",
+          "OK",
+          "{\"statutFinal\": \"LIVREE\", \"abandonApresLivraison\": 400, \"evenements\": [\"OrderCreatedEvent\", \"OrderStatusChangedEvent\", \"OrderStatusChangedEvent\", \"Ord"
+        ],
+        [
+          "Analytics : Kafka Streams, fenêtres de 5 secondes",
+          "OK",
+          "{\"fenetres\": 1, \"derniere\": {\"windowStart\": \"2026-12-07T01:20:55Z\", \"windowEnd\": \"2026-12-07T01:21:00Z\", \"count\": 1, \"total\": 9900.0, \"average\": 9900."
+        ],
+        [
+          "Event Sourcing : journal des événements d'un agrégat",
+          "OK",
+          "{\"evenementsProduit\": [\"ProductCreatedEvent\", \"ProductStockDecreasedEvent\"]}"
+        ]
+      ]
+    }
+  ]
+}

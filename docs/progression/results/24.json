@@ -1,0 +1,168 @@
+{
+  "step": 24,
+  "title": "Démarrage progressif et healthchecks CQRS",
+  "commit": "7304a10",
+  "commitDate": "01/12/2026 10:27",
+  "commitSubject": "feat(docker): 17 conteneurs CQRS avec healthchecks et démarrage progressif par vagues",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "bash scripts/start-docker.sh puis docker compose ps",
+      "columns": [
+        "Conteneur",
+        "État",
+        "Port publié"
+      ],
+      "rows": [
+        [
+          "analytics-service",
+          "Up About an hour",
+          "0.0.0.0:8084->8084/tcp"
+        ],
+        [
+          "axonserver",
+          "Up About an hour",
+          "0.0.0.0:8024->8024/tcp"
+        ],
+        [
+          "config-service",
+          "Up About an hour (healthy)",
+          "0.0.0.0:8888->8888/tcp"
+        ],
+        [
+          "customer-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8081->8081/tcp"
+        ],
+        [
+          "customer-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8091->8091/tcp"
+        ],
+        [
+          "discovery-service",
+          "Up About an hour (healthy)",
+          "0.0.0.0:8761->8761/tcp"
+        ],
+        [
+          "frontend",
+          "Up About an hour",
+          "0.0.0.0:3000->80/tcp"
+        ],
+        [
+          "gateway-service",
+          "Up About an hour",
+          "0.0.0.0:9999->9999/tcp"
+        ],
+        [
+          "inventory-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8082->8082/tcp"
+        ],
+        [
+          "inventory-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8092->8092/tcp"
+        ],
+        [
+          "kafka",
+          "Up About an hour (healthy)",
+          "0.0.0.0:9092->9092/tcp"
+        ],
+        [
+          "keycloak",
+          "Up About an hour",
+          "0.0.0.0:8180->8080/tcp"
+        ],
+        [
+          "mysql",
+          "Up About an hour (healthy)",
+          "0.0.0.0:3306->3306/tcp"
+        ],
+        [
+          "order-command-service",
+          "Up 42 minutes (healthy)",
+          "0.0.0.0:8083->8083/tcp"
+        ],
+        [
+          "order-query-service",
+          "Up 24 minutes (healthy)",
+          "0.0.0.0:8093->8093/tcp"
+        ]
+      ]
+    }
+  ],
+  "test": [
+    {
+      "kind": "table",
+      "heading": "docker stats --no-stream",
+      "columns": [
+        "Conteneur",
+        "Mémoire"
+      ],
+      "rows": [
+        [
+          "analytics-service",
+          "80.25MiB"
+        ],
+        [
+          "axonserver",
+          "542.9MiB"
+        ],
+        [
+          "config-service",
+          "50.46MiB"
+        ],
+        [
+          "customer-command-service",
+          "72.17MiB"
+        ],
+        [
+          "customer-query-service",
+          "110.7MiB"
+        ],
+        [
+          "discovery-service",
+          "73.88MiB"
+        ],
+        [
+          "frontend",
+          "1.566MiB"
+        ],
+        [
+          "gateway-service",
+          "55.32MiB"
+        ],
+        [
+          "inventory-command-service",
+          "69.84MiB"
+        ],
+        [
+          "inventory-query-service",
+          "102.9MiB"
+        ],
+        [
+          "kafka",
+          "108.5MiB"
+        ],
+        [
+          "keycloak",
+          "89.83MiB"
+        ],
+        [
+          "mysql",
+          "69.9MiB"
+        ],
+        [
+          "order-command-service",
+          "109MiB"
+        ],
+        [
+          "order-query-service",
+          "196.3MiB"
+        ]
+      ]
+    }
+  ]
+}

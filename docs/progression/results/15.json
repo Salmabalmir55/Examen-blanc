@@ -1,0 +1,41 @@
+{
+  "step": 15,
+  "title": "Realm Keycloak ecom-realm",
+  "commit": "4a1edcd",
+  "commitDate": "30/11/2026 17:27",
+  "commitSubject": "feat(keycloak): realm ecom-realm avec rôles USER/ADMIN et client OIDC",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "Revendications du jeton (admin1)",
+      "columns": [
+        "Claim",
+        "Valeur"
+      ],
+      "rows": [
+        [
+          "iss",
+          "http://localhost:8180/realms/ecom-realm"
+        ],
+        [
+          "azp",
+          "ecom-frontend"
+        ],
+        [
+          "preferred_username",
+          "admin1"
+        ],
+        [
+          "realm_access.roles",
+          "ADMIN, USER"
+        ],
+        [
+          "realm_access.roles (user1)",
+          "USER"
+        ]
+      ]
+    }
+  ],
+  "test": "inventory-user.png"
+}

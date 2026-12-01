@@ -1,0 +1,87 @@
+{
+  "step": 19,
+  "title": "Mémoire des JVM sur un poste de 8 Go",
+  "commit": "9860185",
+  "commitDate": "01/12/2026 08:42",
+  "commitSubject": "perf(docker): limiter la mémoire des JVM pour faire tenir le système sur un poste de 8 Go",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": [
+    {
+      "kind": "table",
+      "heading": "docker stats --no-stream",
+      "columns": [
+        "Conteneur",
+        "Mémoire"
+      ],
+      "rows": [
+        [
+          "analytics-service",
+          "80.25MiB"
+        ],
+        [
+          "axonserver",
+          "542.9MiB"
+        ],
+        [
+          "config-service",
+          "50.46MiB"
+        ],
+        [
+          "customer-command-service",
+          "72.17MiB"
+        ],
+        [
+          "customer-query-service",
+          "110.7MiB"
+        ],
+        [
+          "discovery-service",
+          "73.88MiB"
+        ],
+        [
+          "frontend",
+          "1.566MiB"
+        ],
+        [
+          "gateway-service",
+          "55.32MiB"
+        ],
+        [
+          "inventory-command-service",
+          "69.84MiB"
+        ],
+        [
+          "inventory-query-service",
+          "102.9MiB"
+        ],
+        [
+          "kafka",
+          "108.5MiB"
+        ],
+        [
+          "keycloak",
+          "89.83MiB"
+        ],
+        [
+          "mysql",
+          "69.9MiB"
+        ],
+        [
+          "order-command-service",
+          "109MiB"
+        ],
+        [
+          "order-query-service",
+          "196.3MiB"
+        ]
+      ]
+    }
+  ],
+  "test": [
+    {
+      "kind": "code",
+      "heading": "Options JVM (docker-compose.yml)",
+      "text": "x-jvm-small : -Xms64m -Xmx192m -XX:+UseSerialGC -XX:TieredStopAtLevel=1\nx-jvm-tiny  : -Xms48m -Xmx144m -XX:+UseSerialGC -XX:TieredStopAtLevel=1  (6 applications CQRS)\nMySQL       : --innodb-buffer-pool-size=64M\nKafka       : -Xmx256m · Axon Server : -Xmx256m · Keycloak : -Xmx384m"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "step": 6,
+  "title": "Customer-Service en CQRS et Event Sourcing",
+  "commit": "5431c5b",
+  "commitDate": "30/11/2026 16:32",
+  "commitSubject": "feat(customer-service): micro-service clients en CQRS et Event Sourcing",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "customers.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 3,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nCustomerAggregateTest (customer-command-service) : 3 tests, 0 échec, 0 erreur\n  ✔ creerUnClientEmetCustomerCreatedEvent\n  ✔ emailInvalideEstRefuse\n  ✔ modifierUnClientEmetCustomerUpdatedEvent"
+    },
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "1/1",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Customer : commande -> événement -> projection MySQL",
+          "OK",
+          "{\"id\": \"5d5de6d5-0602-4912-8e0f-1eddac89394c\", \"nomProjete\": \"Client test 38b979\", \"emailInvalide\": 400}"
+        ]
+      ]
+    }
+  ]
+}

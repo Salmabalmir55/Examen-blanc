@@ -1,0 +1,10 @@
+{
+  "step": 16,
+  "title": "Frontend React sécurisé par Keycloak",
+  "commit": "3dbd9ea",
+  "commitDate": "30/11/2026 17:34",
+  "commitSubject": "feat(frontend): application React sécurisée par Keycloak",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "orders.png",
+  "test": "mobile-orders.png"
+}

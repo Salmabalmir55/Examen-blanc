@@ -1,0 +1,68 @@
+{
+  "step": 5,
+  "title": "Sécurité OAuth2 / JWT commune",
+  "commit": "098ba24",
+  "commitDate": "30/11/2026 16:24",
+  "commitSubject": "feat(service-common): sécurité OAuth2/JWT Keycloak, gestion des erreurs et OpenAPI",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "keycloak-login.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 2,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nKeycloakJwtAuthenticationConverterTest (service-common) : 2 tests, 0 échec, 0 erreur\n  ✔ jetonSansRoleDonneAucuneAutorite\n  ✔ convertitLesRolesDuRealmEtDuClientEnAutorites"
+    },
+    {
+      "kind": "table",
+      "heading": "Contrôle des rôles sur le système lancé",
+      "columns": [
+        "Requête",
+        "Méthode",
+        "Chemin",
+        "HTTP"
+      ],
+      "rows": [
+        [
+          "GET clients sans jeton",
+          "GET",
+          "/customer-service/queries/customers",
+          401
+        ],
+        [
+          "GET clients (user1)",
+          "GET",
+          "/customer-service/queries/customers",
+          200
+        ],
+        [
+          "POST catégorie (user1)",
+          "POST",
+          "/inventory-service/commands/categories",
+          403
+        ]
+      ]
+    }
+  ]
+}

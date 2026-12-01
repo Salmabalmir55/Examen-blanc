@@ -1,0 +1,76 @@
+{
+  "step": 26,
+  "title": "Réponses de liste typées",
+  "commit": "1077a49",
+  "commitDate": "01/12/2026 11:09",
+  "commitSubject": "fix(query): réponses de liste typées pour conserver les DTO à travers Axon Server",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "inventory.png",
+  "test": [
+    {
+      "kind": "table",
+      "heading": "Lectures de listes à travers la Gateway",
+      "columns": [
+        "Requête",
+        "Méthode",
+        "Chemin",
+        "HTTP"
+      ],
+      "rows": [
+        [
+          "GET produits (admin1)",
+          "GET",
+          "/inventory-service/queries/products",
+          200
+        ],
+        [
+          "GET commandes (admin1)",
+          "GET",
+          "/order-service/queries/orders",
+          200
+        ],
+        [
+          "GET clients (user1)",
+          "GET",
+          "/customer-service/queries/customers",
+          200
+        ]
+      ]
+    },
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": "2/2",
+          "label": "Scénarios réussis",
+          "cls": "ok"
+        },
+        {
+          "value": "8/8",
+          "label": "Parcours complet smoke.py"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "heading": "python scripts/smoke.py (système lancé dans Docker)",
+      "columns": [
+        "Scénario",
+        "Résultat",
+        "Observé"
+      ],
+      "rows": [
+        [
+          "Order : saga de réservation du stock puis activation",
+          "OK",
+          "{\"commande\": \"be9a7953-31f7-4fa4-9955-90108c2a885c\", \"statut\": \"ACTIVEE\", \"total\": 180.0, \"stockRestant\": 3}"
+        ],
+        [
+          "Order : cycle de vie et transition interdite",
+          "OK",
+          "{\"statutFinal\": \"LIVREE\", \"abandonApresLivraison\": 400, \"evenements\": [\"OrderCreatedEvent\", \"OrderStatusChangedEvent\", \"OrderStatusChangedEvent\", \"Ord"
+        ]
+      ]
+    }
+  ]
+}

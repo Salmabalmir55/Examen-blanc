@@ -1,0 +1,38 @@
+{
+  "step": 4,
+  "title": "Messages du domaine commande et cycle de vie",
+  "commit": "4732cf8",
+  "commitDate": "30/11/2026 16:17",
+  "commitSubject": "feat(common-api): messages du domaine commande et cycle de vie des statuts",
+  "collectedOn": "2026-12-07T01:21:02",
+  "function": "orders.png",
+  "test": [
+    {
+      "kind": "stats",
+      "items": [
+        {
+          "value": 7,
+          "label": "Tests Java",
+          "cls": "ok"
+        },
+        {
+          "value": 0,
+          "label": "Échecs"
+        },
+        {
+          "value": 0,
+          "label": "Erreurs"
+        },
+        {
+          "value": 0,
+          "label": "Ignorés"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "heading": null,
+      "text": "$ ./mvnw verify\nOrderAggregateTest (order-command-service) : 7 tests, 0 échec, 0 erreur\n  ✔ uneCommandeCreeeNePeutPasEtreLivree\n  ✔ creerUneCommandeEmetOrderCreatedEvent\n  ✔ leTotalTientCompteDeLaRemise\n  ✔ activerUneCommandeCreee\n  ✔ uneCommandeExpedieeNePeutPlusEtreAbandonnee\n  ✔ commandeSansLigneEstRefusee\n  ✔ remiseHorsBornesEstRefusee"
+    }
+  ]
+}
