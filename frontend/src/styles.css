@@ -1,6 +1,38 @@
-body { background: #f5f6f8; }
-.card { border: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+/* Thème bleu de l'application */
+:root {
+  --app-blue: #0d47a1;
+  --app-blue-mid: #1565c0;
+  --app-blue-light: #e3f2fd;
+  --bs-primary: #1565c0;
+  --bs-primary-rgb: 21, 101, 192;
+  --bs-link-color: #1565c0;
+}
+
+body { background: linear-gradient(180deg, #eaf2fd 0%, #f5f9ff 260px); min-height: 100vh; }
+
+.app-navbar {
+  background: linear-gradient(90deg, var(--app-blue) 0%, var(--app-blue-mid) 60%, #1e88e5 100%);
+  box-shadow: 0 2px 8px rgba(13, 71, 161, .35);
+}
+.app-navbar .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+.app-navbar .nav-link { color: rgba(255, 255, 255, .8); border-radius: .4rem; margin: 0 .15rem; }
+.app-navbar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.app-navbar .nav-link.active { color: #fff; background: rgba(255, 255, 255, .22); font-weight: 600; }
+
+main h3 { color: var(--app-blue); font-weight: 700; }
+
+.card { border: none; border-top: 3px solid var(--app-blue-mid); box-shadow: 0 2px 10px rgba(13, 71, 161, .10); }
+.card-header { background: var(--app-blue-light); color: var(--app-blue); }
+
+.btn-primary { background-color: var(--app-blue-mid); border-color: var(--app-blue-mid); }
+.btn-primary:hover { background-color: var(--app-blue); border-color: var(--app-blue); }
+.btn-outline-primary { color: var(--app-blue-mid); border-color: var(--app-blue-mid); }
+.btn-outline-primary:hover { background-color: var(--app-blue-mid); border-color: var(--app-blue-mid); }
+
+.table { box-shadow: 0 2px 10px rgba(13, 71, 161, .08); border-radius: .4rem; overflow: hidden; }
+.table thead th { background: var(--app-blue-mid); color: #fff; border-color: var(--app-blue-mid); }
 .table td, .table th { vertical-align: middle; }
-.kpi { font-size: 2rem; font-weight: 600; }
-.events pre { max-height: 320px; overflow: auto; font-size: .8rem; background: #f8f9fa; padding: .75rem; }
+
+.kpi { font-size: 2rem; font-weight: 700; color: var(--app-blue); }
+.events pre { max-height: 320px; overflow: auto; font-size: .8rem; background: var(--app-blue-light); padding: .75rem; border-radius: .4rem; }
 .bar-chart rect { transition: height .3s, y .3s; }

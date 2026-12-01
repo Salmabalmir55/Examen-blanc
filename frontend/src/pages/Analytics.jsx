@@ -17,7 +17,7 @@ function BarChart({ windows }) {
         const h = (w.count / max) * height;
         return (
           <g key={w.windowStart}>
-            <rect x={i * barWidth + 4} y={height - h} width={barWidth - 8} height={h} fill="#0d6efd" rx="3">
+            <rect x={i * barWidth + 4} y={height - h} width={barWidth - 8} height={h} fill="#1565c0" rx="3">
               <title>{`${time(w.windowStart)} : ${w.count} commande(s), ${money(w.total)}`}</title>
             </rect>
             <text x={i * barWidth + barWidth / 2} y={height + 15} fontSize="10" textAnchor="middle">{time(w.windowStart)}</text>

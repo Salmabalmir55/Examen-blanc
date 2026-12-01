@@ -15,7 +15,7 @@ export default function App() {
   ];
   return (
     <>
-      <nav className="navbar navbar-expand navbar-dark bg-dark px-3">
+      <nav className="navbar navbar-expand navbar-dark app-navbar px-3">
         <span className="navbar-brand">E-Com CQRS</span>
         <ul className="navbar-nav me-auto">
           {links.map(([to, label]) => (
@@ -25,7 +25,7 @@ export default function App() {
           ))}
         </ul>
         <span className="text-light me-3">
-          {username} <span className="badge bg-secondary">{isAdmin() ? 'ADMIN' : 'USER'}</span>
+          {username} <span className="badge bg-light text-primary">{isAdmin() ? 'ADMIN' : 'USER'}</span>
         </span>
         <button className="btn btn-outline-light btn-sm" onClick={() => keycloak.logout()}>Déconnexion</button>
       </nav>
