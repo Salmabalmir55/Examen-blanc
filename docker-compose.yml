@@ -1,10 +1,35 @@
-# Déploiement complet du système distribué
+# Déploiement complet du système distribué (17 conteneurs)
 #   1) ./mvnw clean package -DskipTests     (construit les jars copiés dans les images)
-#   2) docker compose up -d --build
+#   2) docker compose up -d --build         ou, sur un poste de 8 Go : bash scripts/start-docker.sh
+#   3) python scripts/wait-ready.py
 # Frontend : http://localhost:3000 (admin1 / 1234 ou user1 / 1234)
+# Chaque micro-service fonctionnel est déployé en deux applications : partie commande et partie requête.
 # Les tailles de heap sont réduites pour que le système complet tienne sur un poste de 8 Go.
+name: ecom-cqrs
 
 x-jvm-small: &jvm-small "-Xms64m -Xmx192m -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=48m -XX:MaxMetaspaceSize=160m"
+# parties commande et requête : heap plus petit (pas de passerelle ni de Kafka Streams)
+x-jvm-tiny: &jvm-tiny "-Xms48m -Xmx144m -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=40m -XX:MaxMetaspaceSize=150m -XX:CICompilerCount=1"
+
+x-cqrs-service: &cqrs-service
+  restart: on-failure
+  environment: &cqrs-env
+    CONFIG_SERVER_URL: http://config-service:8888
+    EUREKA_URL: http://discovery-service:8761/eureka
+    AXON_SERVER: axonserver:8124
+    DB_HOST: mysql
+    DB_USER: root
+    DB_PASSWORD: root
+    KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/ecom-realm/protocol/openid-connect/certs
+    SECURITY_ENABLED: "true"
+    JAVA_TOOL_OPTIONS: *jvm-tiny
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fs http://localhost:$${SERVER_PORT}/actuator/health || exit 1"]
+    interval: 15s
+    timeout: 5s
+    retries: 20
+    start_period: 60s
 
 x-java-service: &java-service
   restart: on-failure
@@ -138,9 +163,12 @@ services:
 
   # ---------------------------------------------------------------- services fonctionnels
   customer-command-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./customer-command-service
     container_name: customer-command-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8081"
     ports:
       - "8081:8081"
     depends_on:
@@ -149,9 +177,12 @@ services:
         condition: service_started
 
   customer-query-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./customer-query-service
     container_name: customer-query-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8091"
     ports:
       - "8091:8091"
     depends_on:
@@ -162,9 +193,12 @@ services:
         condition: service_started
 
   inventory-command-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./inventory-command-service
     container_name: inventory-command-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8082"
     ports:
       - "8082:8082"
     depends_on:
@@ -173,9 +207,12 @@ services:
         condition: service_started
 
   inventory-query-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./inventory-query-service
     container_name: inventory-query-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8092"
     ports:
       - "8092:8092"
     depends_on:
@@ -186,9 +223,12 @@ services:
         condition: service_started
 
   order-command-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./order-command-service
     container_name: order-command-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8083"
     ports:
       - "8083:8083"
     depends_on:
@@ -199,9 +239,12 @@ services:
         condition: service_started
 
   order-query-service:
-    <<: *java-service
+    <<: *cqrs-service
     build: ./order-query-service
     container_name: order-query-service
+    environment:
+      <<: *cqrs-env
+      SERVER_PORT: "8093"
     ports:
       - "8093:8093"
     depends_on:
