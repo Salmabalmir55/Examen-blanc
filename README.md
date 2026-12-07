@@ -37,12 +37,6 @@ Captures réalisées sur le système complet lancé avec Docker (17 conteneurs),
 | **Console Axon Server** | **Swagger** de la partie requête d'Order-Service |
 | ![Axon Server](docs/images/axon-console.png) | ![Swagger](docs/images/swagger-order-query.png) |
 
-## Progression illustrée par commit
-
-Chaque commit de l'historique dispose d'une capture de la fonctionnalité et d'une capture du test correspondant :
-[consulter la progression illustrée](docs/progression/README.md). Les vues sont produites sur la version finale
-(voir la note de chaque fiche) ; `python scripts/smoke.py` valide 8 scénarios de bout en bout
-([résultats](docs/smoke-result.json)).
 
 ---
 
