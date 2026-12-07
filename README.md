@@ -61,20 +61,20 @@ Captures réalisées sur le système complet lancé avec Docker (17 conteneurs),
 
 ```
 .
-├── common-api          # langage commun : commandes, événements, requêtes, DTO (records Java)
-├── service-common      # auto-configuration partagée : sécurité JWT Keycloak, erreurs HTTP, OpenAPI
-├── config-service      # Spring Cloud Config Server (port 8888)
-├── config-repo         # fichiers de configuration servis par le Config Service
-├── discovery-service   # Eureka Server (port 8761)
+├── common-api                  # langage commun : commandes, événements, requêtes, DTO (records Java)
+├── service-common              # auto-configuration partagée : sécurité JWT Keycloak, erreurs HTTP, OpenAPI
+├── config-service              # Spring Cloud Config Server (port 8888)
+├── config-repo                 # fichiers de configuration servis par le Config Service
+├── discovery-service           # Eureka Server (port 8761)
 ├── gateway-service             # Spring Cloud Gateway (port 9999)
-├── customer-command-service    # clients, partie commande            (port 8081)
-├── customer-query-service      # clients, partie requête             (port 8091)
+├── customer-command-service    # clients, partie commande (port 8081)
+├── customer-query-service      # clients, partie requête (port 8091)
 ├── inventory-command-service   # catégories/produits, partie commande (port 8082)
-├── inventory-query-service     # catégories/produits, partie requête  (port 8092)
-├── order-command-service       # commandes, partie commande + saga    (port 8083)
-├── order-query-service         # commandes, partie requête + Kafka    (port 8093)
-├── analytics-service           # Kafka Streams                        (port 8084)
-├── frontend                    # React + Keycloak                     (port 3000)
+├── inventory-query-service     # catégories/produits, partie requête (port 8092)
+├── order-command-service       # commandes, partie commande + saga (port 8083)
+├── order-query-service         # commandes, partie requête + Kafka (port 8093)
+├── analytics-service           # Kafka Streams (port 8084)
+├── frontend                    # React + Keycloak (port 3000)
 ├── keycloak                    # realm ecom-realm importé au démarrage
 ├── scripts                     # démarrage progressif, jeu de démo, vérification de bout en bout
 ├── docs                        # captures de l'application et progression illustrée par commit
