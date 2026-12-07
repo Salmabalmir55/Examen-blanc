@@ -69,8 +69,14 @@ services:
       retries: 10
 
   axonserver:
-    image: axoniq/axonserver:latest
+    # Version figée (celle validée par scripts/smoke.py), jamais « latest ».
+    # Sans licence enregistrée, Axon Server démarre en mode d'essai et s'arrête seul après 12 heures
+    # (« Shutdown scheduled at ... » dans son journal). Le journal d'événements est conservé dans les volumes :
+    # « unless-stopped » le relance aussitôt et les applications se reconnectent d'elles-mêmes.
+    # Pour supprimer cette limite : enregistrer une licence sur https://platform.axoniq.io.
+    image: axoniq/axonserver:2026.1.8
     container_name: axonserver
+    restart: unless-stopped
     environment:
       AXONIQ_AXONSERVER_STANDALONE: "true"
       AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
