@@ -337,6 +337,13 @@ Les deux brokers sont déployés par `docker-compose.yml` :
 docker compose up -d axonserver kafka mysql keycloak
 ```
 
+**Licence d'Axon Server.** L'image est figée sur `axoniq/axonserver:2026.1.8` (version validée par `scripts/smoke.py`).
+Sans licence enregistrée, Axon Server démarre en mode d'essai et s'arrête seul après **12 heures**
+(`Shutdown scheduled at ...` dans son journal). Le journal d'événements est conservé dans les volumes et le conteneur
+a la politique `restart: unless-stopped` : il redémarre aussitôt (vérifié en envoyant un `SIGTERM` au conteneur) et
+les applications se reconnectent d'elles-mêmes. Pour supprimer cette limite, enregistrer une licence sur
+<https://platform.axoniq.io>.
+
 ---
 
 ## 4. Customer-Service
