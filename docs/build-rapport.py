@@ -49,6 +49,29 @@ smoke_table = (f"<table><tr><th>Scénario (scripts/smoke.py)</th><th>Résultat</
                f"avec Docker, à travers la Gateway, Keycloak, Axon Server, MySQL et Kafka "
                f"(exécution du {SMOKE['date'][:10]}).</p>")
 
+
+CONFORMITE = [
+    ("1", "Établir une architecture technique du projet", "Diagramme d'architecture et flux d'une commande", "1"),
+    ("2", "Établir un diagramme de classes global", "Modèles de lecture, agrégats, saga et messages", "2"),
+    ("3", "Déployer Axon Server ou Kafka Broker", "Les deux, par docker-compose (Axon Server en version figée)", "3"),
+    ("4", "Développer Customer-Service", "customer-command-service et customer-query-service", "4"),
+    ("5", "Développer Inventory-Service", "inventory-command-service et inventory-query-service", "5"),
+    ("6", "Développer Order-Service", "order-command-service (agrégat, saga) et order-query-service", "6"),
+    ("7", "Gateway, Eureka ou Consul, Config Service", "gateway-service, discovery-service (Eureka), config-service", "7"),
+    ("8", "Real time analytics avec Kafka Streams (nombre et total par fenêtre de 5 s)", "analytics-service", "8"),
+    ("9", "Frontend Angular ou React", "Application React", "9"),
+    ("10", "Sécurité OAuth2/OIDC avec Keycloak ou Spring Security + JWT", "Keycloak, rôles USER et ADMIN", "10"),
+    ("11", "docker-compose.yml pour le déploiement", "17 conteneurs, démarrage progressif", "11"),
+]
+conformite_rows = "".join(
+    f"<tr><td>{n}</td><td>{html.escape(req)}</td><td>{html.escape(done)}</td><td>§ {sec}</td></tr>"
+    for n, req, done, sec in CONFORMITE)
+conformite = ("<section class='toc'><h2 style='margin-top:0'>Conformité au cahier des charges</h2>"
+              "<p>Chaque micro-service fonctionnel (clients, inventaire, commandes) est découpé en deux applications "
+              "indépendantes, partie commande et partie requête, selon les patterns Event Sourcing et CQRS.</p>"
+              "<table><tr><th>#</th><th>Exigence du sujet</th><th>Réalisation</th><th>Section</th></tr>"
+              f"{conformite_rows}</table></section>")
+
 CSS = """
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 * { box-sizing: border-box; }
@@ -104,6 +127,7 @@ PAGE = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Rap
   </dl>
 </section>
 <section class="toc"><h2 style="margin-top:0">Sommaire</h2><ol id="toc"></ol></section>
+{conformite}
 <section id="content"></section>
 <section class="annex"><h2>Annexe A — Captures de l'application</h2>
 <p>Captures réalisées sur le système complet lancé avec Docker (17 conteneurs), à travers la Gateway et Keycloak.</p>
